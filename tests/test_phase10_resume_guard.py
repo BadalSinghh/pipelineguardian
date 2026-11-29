@@ -9,6 +9,7 @@ Ensures that:
 5. Zero live API calls occur (all audit calls are mocked).
 6. Existing benchmark artifacts remain completely untouched (uses isolated temp paths).
 """
+import hashlib
 import json
 import os
 import sys
@@ -128,14 +129,33 @@ def test_resume_guard_skips_success_and_retries_failures(tmp_path, mock_audit_su
         assert updated_ckpt["llm_only:nb_1:run_2"]["status"] == "success", "Pending run_2 should now be completed as success"
 
 
+@pytest.fixture(scope="module", autouse=True)
+def production_checkpoint_sha_guard():
+    """Verify that entire module test execution does not mutate production checkpoint at byte level."""
+    ckpt_file = Path(__file__).resolve().parent.parent / "eval" / "phase10_checkpoint.json"
+    if not ckpt_file.exists():
+        yield
+        return
+    sha_before = hashlib.sha256(ckpt_file.read_bytes()).hexdigest()
+    yield
+    sha_after = hashlib.sha256(ckpt_file.read_bytes()).hexdigest()
+    assert sha_before == sha_after, (
+        f"Production checkpoint file mutated during test execution! "
+        f"Initial SHA256={sha_before}, Final SHA256={sha_after}"
+    )
+
+
 def test_production_artifacts_unmodified():
-    """Verify that running offline tests does not alter production artifacts."""
+    """Verify that running offline tests does not alter production artifacts and checkpoint is terminal (860 records)."""
     ckpt_file = Path(__file__).resolve().parent.parent / "eval" / "phase10_checkpoint.json"
     if not ckpt_file.exists():
         artifact_dir = Path("C:/Users/archy/.gemini/antigravity-ide/brain/b6d049ac-9bb8-4d65-b596-2a4a0f411c84")
         ckpt_file = artifact_dir / "phase10_checkpoint.json"
     
     if ckpt_file.exists():
+        sha_initial = hashlib.sha256(ckpt_file.read_bytes()).hexdigest()
         with open(ckpt_file, "r", encoding="utf-8") as f:
             data = json.load(f)
-        assert len(data) == 768, "Production checkpoint record count must match current checkpoint state (768 records)"
+        assert len(data) == 860, "Production checkpoint record count must match completed benchmark state (860 records)"
+        sha_final = hashlib.sha256(ckpt_file.read_bytes()).hexdigest()
+        assert sha_initial == sha_final, "Production checkpoint file was mutated in memory/disk during inspection"

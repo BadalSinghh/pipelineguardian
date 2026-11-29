@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-10-27T12:42:26.323503+00:00",
+  "timestamp": "2026-11-21T19:03:12.434786+00:00",
   "git_commit": "bef0fbabe41a28f855e1dfc6fcba6fa899ff68e2",
   "population": {
     "total_gt_notebooks": 100,
@@ -1544,474 +1544,8 @@
     },
     "hybrid": {
       "n_requested": 86,
-      "n_scored": 46,
-      "failed_runs": [
-        [
-          "GitHub-data/notebooks/2021-09-11/nb_605.py",
-          0,
-          "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01kxc01r04e509fc3cmhxtr5v7` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198290, Requested 2118. Please try again in 2m56.256s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-11/nb_605.py",
-          1,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-11/nb_605.py",
-          2,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-10/nb_1970.py",
-          0,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-10/nb_1970.py",
-          1,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-10/nb_1970.py",
-          2,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-12/nb_677.py",
-          0,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-12/nb_677.py",
-          1,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-12/nb_677.py",
-          2,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-01/nb_2528.py",
-          0,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-01/nb_2528.py",
-          1,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-01/nb_2528.py",
-          2,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-04/nb_2749.py",
-          0,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-04/nb_2749.py",
-          1,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-04/nb_2749.py",
-          2,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-10/nb_627.py",
-          0,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-10/nb_627.py",
-          1,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-10/nb_627.py",
-          2,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-05/nb_773.py",
-          0,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-05/nb_773.py",
-          1,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-05/nb_773.py",
-          2,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-09/nb_334.py",
-          0,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-09/nb_334.py",
-          1,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-09/nb_334.py",
-          2,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-14/nb_65.py",
-          0,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-14/nb_65.py",
-          1,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-14/nb_65.py",
-          2,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-20/nb_1743.py",
-          0,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-20/nb_1743.py",
-          1,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-20/nb_1743.py",
-          2,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-18/nb_278.py",
-          0,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-18/nb_278.py",
-          1,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-18/nb_278.py",
-          2,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-11/nb_1548.py",
-          0,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-11/nb_1548.py",
-          1,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-11/nb_1548.py",
-          2,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-20/nb_296.py",
-          0,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-20/nb_296.py",
-          1,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-20/nb_296.py",
-          2,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-01/nb_1290.py",
-          0,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-01/nb_1290.py",
-          1,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-01/nb_1290.py",
-          2,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-30/nb_3336.py",
-          0,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-30/nb_3336.py",
-          1,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-30/nb_3336.py",
-          2,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-27/nb_4381.py",
-          0,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-27/nb_4381.py",
-          1,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-27/nb_4381.py",
-          2,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-19/nb_1670.py",
-          0,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-19/nb_1670.py",
-          1,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-19/nb_1670.py",
-          2,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-07/nb_2921.py",
-          0,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-07/nb_2921.py",
-          1,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-07/nb_2921.py",
-          2,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-05/nb_1630.py",
-          0,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-05/nb_1630.py",
-          1,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-05/nb_1630.py",
-          2,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-29/nb_1504.py",
-          0,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-29/nb_1504.py",
-          1,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-29/nb_1504.py",
-          2,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-13/nb_3144.py",
-          0,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-13/nb_3144.py",
-          1,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-13/nb_3144.py",
-          2,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-03/nb_891.py",
-          0,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-03/nb_891.py",
-          1,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-03/nb_891.py",
-          2,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-06/nb_1417.py",
-          0,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-06/nb_1417.py",
-          1,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-06/nb_1417.py",
-          2,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-04/nb_1087.py",
-          0,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-04/nb_1087.py",
-          1,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-04/nb_1087.py",
-          2,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-30/nb_619.py",
-          0,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-30/nb_619.py",
-          1,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-30/nb_619.py",
-          2,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-05/nb_1633.py",
-          0,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-05/nb_1633.py",
-          1,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-05/nb_1633.py",
-          2,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-13/nb_606.py",
-          0,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-13/nb_606.py",
-          1,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-13/nb_606.py",
-          2,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-12/nb_606.py",
-          0,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-12/nb_606.py",
-          1,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-12/nb_606.py",
-          2,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-03/nb_2630.py",
-          0,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-03/nb_2630.py",
-          1,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-03/nb_2630.py",
-          2,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-28/nb_1940.py",
-          0,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-28/nb_1940.py",
-          1,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-28/nb_1940.py",
-          2,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-02/nb_2442.py",
-          0,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-02/nb_2442.py",
-          1,
-          "Missing checkpoint"
-        ],
-        [
-          "GitHub-data/notebooks/2021-09-02/nb_2442.py",
-          2,
-          "Missing checkpoint"
-        ]
-      ],
+      "n_scored": 74,
+      "failed_runs": [],
       "deferred_oversized_runs": [
         [
           "GitHub-data/notebooks/2021-09-27/nb_3449.py",
@@ -2117,148 +1651,193 @@
           "GitHub-data/notebooks/2021-09-30/nb_89.py",
           2,
           "RateLimitError: Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01kxc01r04e509fc3cmhxtr5v7` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1086. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        ],
+        [
+          "GitHub-data/notebooks/2021-09-01/nb_1290.py",
+          0,
+          "Estimated input tokens (~9340 tokens, 28022 chars) exceeds Groq on-demand per-request ITPM limit (7000 tokens). Deferred per Phase 10 policy."
+        ],
+        [
+          "GitHub-data/notebooks/2021-09-01/nb_1290.py",
+          1,
+          "Estimated input tokens (~9340 tokens, 28022 chars) exceeds Groq on-demand per-request ITPM limit (7000 tokens). Deferred per Phase 10 policy."
+        ],
+        [
+          "GitHub-data/notebooks/2021-09-01/nb_1290.py",
+          2,
+          "Estimated input tokens (~9340 tokens, 28022 chars) exceeds Groq on-demand per-request ITPM limit (7000 tokens). Deferred per Phase 10 policy."
+        ],
+        [
+          "GitHub-data/notebooks/2021-09-03/nb_891.py",
+          0,
+          "Estimated input tokens (~7033 tokens, 21101 chars) exceeds Groq on-demand per-request ITPM limit (7000 tokens). Deferred per Phase 10 policy."
+        ],
+        [
+          "GitHub-data/notebooks/2021-09-03/nb_891.py",
+          1,
+          "Estimated input tokens (~7033 tokens, 21101 chars) exceeds Groq on-demand per-request ITPM limit (7000 tokens). Deferred per Phase 10 policy."
+        ],
+        [
+          "GitHub-data/notebooks/2021-09-03/nb_891.py",
+          2,
+          "Estimated input tokens (~7033 tokens, 21101 chars) exceeds Groq on-demand per-request ITPM limit (7000 tokens). Deferred per Phase 10 policy."
+        ],
+        [
+          "GitHub-data/notebooks/2021-09-30/nb_619.py",
+          0,
+          "Estimated input tokens (~7830 tokens, 23490 chars) exceeds Groq on-demand per-request ITPM limit (7000 tokens). Deferred per Phase 10 policy."
+        ],
+        [
+          "GitHub-data/notebooks/2021-09-30/nb_619.py",
+          1,
+          "Estimated input tokens (~7830 tokens, 23490 chars) exceeds Groq on-demand per-request ITPM limit (7000 tokens). Deferred per Phase 10 policy."
+        ],
+        [
+          "GitHub-data/notebooks/2021-09-30/nb_619.py",
+          2,
+          "Estimated input tokens (~7830 tokens, 23490 chars) exceeds Groq on-demand per-request ITPM limit (7000 tokens). Deferred per Phase 10 policy."
         ]
       ],
       "metrics": {
-        "n_scored": 46,
+        "n_scored": 74,
         "per_category": {
           "pre": {
-            "precision": 0.3871,
+            "precision": 0.3333,
             "recall": 1.0,
-            "f1": 0.5581,
-            "tp": 12,
-            "fp": 19,
+            "f1": 0.5,
+            "tp": 18,
+            "fp": 36,
             "fn": 0,
-            "tn": 15
+            "tn": 20
           },
           "overlap": {
-            "precision": 0.1111,
-            "recall": 0.25,
-            "f1": 0.1538,
+            "precision": 0.0625,
+            "recall": 0.2,
+            "f1": 0.0952,
             "tp": 1,
-            "fp": 8,
-            "fn": 3,
-            "tn": 34
+            "fp": 15,
+            "fn": 4,
+            "tn": 54
           },
           "multi": {
-            "precision": 0.5217,
-            "recall": 0.9231,
-            "f1": 0.6667,
-            "tp": 12,
-            "fp": 11,
-            "fn": 1,
-            "tn": 22
+            "precision": 0.5556,
+            "recall": 0.9091,
+            "f1": 0.6897,
+            "tp": 20,
+            "fp": 16,
+            "fn": 2,
+            "tn": 36
           }
         },
-        "macro_f1": 0.4595
+        "macro_f1": 0.4283
       },
       "per_run_variance": {
         "run_macro_f1s": [
-          0.4595,
-          0.4702,
-          0.4595
+          0.4283,
+          0.4323,
+          0.4283
         ],
-        "mean_macro_f1": 0.4631,
-        "std_macro_f1": 0.005,
+        "mean_macro_f1": 0.4296,
+        "std_macro_f1": 0.0019,
         "per_run_details": [
           {
-            "n_scored": 46,
+            "n_scored": 74,
             "per_category": {
               "pre": {
-                "precision": 0.3871,
+                "precision": 0.3333,
                 "recall": 1.0,
-                "f1": 0.5581,
-                "tp": 12,
-                "fp": 19,
+                "f1": 0.5,
+                "tp": 18,
+                "fp": 36,
                 "fn": 0,
-                "tn": 15
+                "tn": 20
               },
               "overlap": {
-                "precision": 0.1111,
-                "recall": 0.25,
-                "f1": 0.1538,
+                "precision": 0.0625,
+                "recall": 0.2,
+                "f1": 0.0952,
                 "tp": 1,
-                "fp": 8,
-                "fn": 3,
-                "tn": 34
+                "fp": 15,
+                "fn": 4,
+                "tn": 54
               },
               "multi": {
-                "precision": 0.5217,
-                "recall": 0.9231,
-                "f1": 0.6667,
-                "tp": 12,
-                "fp": 11,
-                "fn": 1,
-                "tn": 22
+                "precision": 0.5556,
+                "recall": 0.9091,
+                "f1": 0.6897,
+                "tp": 20,
+                "fp": 16,
+                "fn": 2,
+                "tn": 36
               }
             },
-            "macro_f1": 0.4595
+            "macro_f1": 0.4283
           },
           {
-            "n_scored": 46,
+            "n_scored": 74,
             "per_category": {
               "pre": {
-                "precision": 0.3871,
+                "precision": 0.3333,
                 "recall": 1.0,
-                "f1": 0.5581,
-                "tp": 12,
-                "fp": 19,
+                "f1": 0.5,
+                "tp": 18,
+                "fp": 36,
                 "fn": 0,
-                "tn": 15
+                "tn": 20
               },
               "overlap": {
-                "precision": 0.125,
-                "recall": 0.25,
-                "f1": 0.1667,
+                "precision": 0.0625,
+                "recall": 0.2,
+                "f1": 0.0952,
                 "tp": 1,
-                "fp": 7,
-                "fn": 3,
-                "tn": 35
+                "fp": 15,
+                "fn": 4,
+                "tn": 54
               },
               "multi": {
-                "precision": 0.5455,
-                "recall": 0.9231,
-                "f1": 0.6857,
-                "tp": 12,
-                "fp": 10,
-                "fn": 1,
-                "tn": 23
+                "precision": 0.5714,
+                "recall": 0.9091,
+                "f1": 0.7018,
+                "tp": 20,
+                "fp": 15,
+                "fn": 2,
+                "tn": 37
               }
             },
-            "macro_f1": 0.4702
+            "macro_f1": 0.4323
           },
           {
-            "n_scored": 46,
+            "n_scored": 74,
             "per_category": {
               "pre": {
-                "precision": 0.3871,
+                "precision": 0.3333,
                 "recall": 1.0,
-                "f1": 0.5581,
-                "tp": 12,
-                "fp": 19,
+                "f1": 0.5,
+                "tp": 18,
+                "fp": 36,
                 "fn": 0,
-                "tn": 15
+                "tn": 20
               },
               "overlap": {
-                "precision": 0.1111,
-                "recall": 0.25,
-                "f1": 0.1538,
+                "precision": 0.0625,
+                "recall": 0.2,
+                "f1": 0.0952,
                 "tp": 1,
-                "fp": 8,
-                "fn": 3,
-                "tn": 34
+                "fp": 15,
+                "fn": 4,
+                "tn": 54
               },
               "multi": {
-                "precision": 0.5217,
-                "recall": 0.9231,
-                "f1": 0.6667,
-                "tp": 12,
-                "fp": 11,
-                "fn": 1,
-                "tn": 22
+                "precision": 0.5556,
+                "recall": 0.9091,
+                "f1": 0.6897,
+                "tp": 20,
+                "fp": 16,
+                "fn": 2,
+                "tn": 36
               }
             },
-            "macro_f1": 0.4595
+            "macro_f1": 0.4283
           }
         ]
       },
@@ -2490,6 +2069,146 @@
         },
         "GitHub-data/notebooks/2021-09-10/nb_1176.py": {
           "pre": false,
+          "overlap": false,
+          "multi": false
+        },
+        "GitHub-data/notebooks/2021-09-11/nb_605.py": {
+          "pre": false,
+          "overlap": false,
+          "multi": false
+        },
+        "GitHub-data/notebooks/2021-09-10/nb_1970.py": {
+          "pre": true,
+          "overlap": false,
+          "multi": false
+        },
+        "GitHub-data/notebooks/2021-09-12/nb_677.py": {
+          "pre": true,
+          "overlap": false,
+          "multi": false
+        },
+        "GitHub-data/notebooks/2021-09-01/nb_2528.py": {
+          "pre": true,
+          "overlap": false,
+          "multi": false
+        },
+        "GitHub-data/notebooks/2021-09-04/nb_2749.py": {
+          "pre": true,
+          "overlap": false,
+          "multi": true
+        },
+        "GitHub-data/notebooks/2021-09-10/nb_627.py": {
+          "pre": true,
+          "overlap": false,
+          "multi": false
+        },
+        "GitHub-data/notebooks/2021-09-05/nb_773.py": {
+          "pre": true,
+          "overlap": false,
+          "multi": false
+        },
+        "GitHub-data/notebooks/2021-09-09/nb_334.py": {
+          "pre": true,
+          "overlap": true,
+          "multi": true
+        },
+        "GitHub-data/notebooks/2021-09-14/nb_65.py": {
+          "pre": true,
+          "overlap": false,
+          "multi": false
+        },
+        "GitHub-data/notebooks/2021-09-20/nb_1743.py": {
+          "pre": true,
+          "overlap": true,
+          "multi": true
+        },
+        "GitHub-data/notebooks/2021-09-18/nb_278.py": {
+          "pre": true,
+          "overlap": false,
+          "multi": true
+        },
+        "GitHub-data/notebooks/2021-09-11/nb_1548.py": {
+          "pre": true,
+          "overlap": false,
+          "multi": false
+        },
+        "GitHub-data/notebooks/2021-09-20/nb_296.py": {
+          "pre": true,
+          "overlap": true,
+          "multi": false
+        },
+        "GitHub-data/notebooks/2021-09-30/nb_3336.py": {
+          "pre": false,
+          "overlap": false,
+          "multi": true
+        },
+        "GitHub-data/notebooks/2021-09-27/nb_4381.py": {
+          "pre": false,
+          "overlap": true,
+          "multi": true
+        },
+        "GitHub-data/notebooks/2021-09-19/nb_1670.py": {
+          "pre": true,
+          "overlap": false,
+          "multi": false
+        },
+        "GitHub-data/notebooks/2021-09-07/nb_2921.py": {
+          "pre": false,
+          "overlap": false,
+          "multi": true
+        },
+        "GitHub-data/notebooks/2021-09-05/nb_1630.py": {
+          "pre": false,
+          "overlap": true,
+          "multi": true
+        },
+        "GitHub-data/notebooks/2021-09-29/nb_1504.py": {
+          "pre": true,
+          "overlap": false,
+          "multi": false
+        },
+        "GitHub-data/notebooks/2021-09-13/nb_3144.py": {
+          "pre": true,
+          "overlap": true,
+          "multi": true
+        },
+        "GitHub-data/notebooks/2021-09-06/nb_1417.py": {
+          "pre": true,
+          "overlap": false,
+          "multi": true
+        },
+        "GitHub-data/notebooks/2021-09-04/nb_1087.py": {
+          "pre": true,
+          "overlap": false,
+          "multi": false
+        },
+        "GitHub-data/notebooks/2021-09-05/nb_1633.py": {
+          "pre": true,
+          "overlap": false,
+          "multi": false
+        },
+        "GitHub-data/notebooks/2021-09-13/nb_606.py": {
+          "pre": true,
+          "overlap": false,
+          "multi": true
+        },
+        "GitHub-data/notebooks/2021-09-12/nb_606.py": {
+          "pre": true,
+          "overlap": true,
+          "multi": true
+        },
+        "GitHub-data/notebooks/2021-09-03/nb_2630.py": {
+          "pre": true,
+          "overlap": false,
+          "multi": true
+        },
+        "GitHub-data/notebooks/2021-09-28/nb_1940.py": {
+          "pre": true,
+          "overlap": false,
+          "multi": false
+        },
+        "GitHub-data/notebooks/2021-09-02/nb_2442.py": {
+          "pre": true,
           "overlap": false,
           "multi": false
         }

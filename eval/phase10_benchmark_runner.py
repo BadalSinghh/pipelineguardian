@@ -37,7 +37,7 @@ REPAIRED_NB = REPAIRS_DIR / "2021-09-09-nb_334.ipynb"
 NB_334_GT_ID = "GitHub-data/notebooks/2021-09-09/nb_334.py"
 CHAR_LIMIT_PROXY = 28000
 
-DEFAULT_BRAIN_DIR = Path("C:/Users/archy/.gemini/antigravity-ide/brain/b6d049ac-9bb8-4d65-b596-2a4a0f411c84")
+DEFAULT_BRAIN_DIR = REPO_ROOT / "eval"
 ARTIFACT_DIR = Path(os.environ.get("PHASE10_ARTIFACT_DIR", str(DEFAULT_BRAIN_DIR)))
 if not ARTIFACT_DIR.exists():
     ARTIFACT_DIR = REPO_ROOT / "eval"
@@ -548,6 +548,15 @@ def main():
     resumed_count = 0
     deferred_count = 0
     quota_halt = False
+    max_live_calls = int(os.environ.get("PHASE10_MAX_CALLS", "0"))
+    for idx_arg, arg in enumerate(sys.argv):
+        if arg.startswith("--max-calls="):
+            max_live_calls = int(arg.split("=")[1])
+        elif arg == "--max-calls" and idx_arg + 1 < len(sys.argv):
+            max_live_calls = int(sys.argv[idx_arg + 1])
+    if max_live_calls > 0:
+        print(f"Session configured with batch cap: {max_live_calls} live calls.")
+    live_calls_executed = 0
 
     for cond_str in llm_conditions:
         if quota_halt:
@@ -624,6 +633,12 @@ def main():
                     else:
                         failed_count += 1
                         print(f" FAILED ({rec.get('error', '')[:80]})")
+
+                    live_calls_executed += 1
+                    if max_live_calls > 0 and live_calls_executed >= max_live_calls:
+                        print(f"\n[BATCH LIMIT REACHED] Executed session target of {live_calls_executed} live calls. Pausing cleanly.")
+                        quota_halt = True
+                        break
 
                 except QuotaLimitError as qle:
                     rec = qle.args[0]
