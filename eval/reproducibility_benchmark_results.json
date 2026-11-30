@@ -1,0 +1,431 @@
+{
+  "benchmark": "reproducibility_benchmark",
+  "ground_truth_version": "1.0",
+  "case_count": 20,
+  "scored_case_check_count": 23,
+  "duplicate_ids": [],
+  "controls_summary": {
+    "case_level": {
+      "positive_controls": 8,
+      "negative_controls": 12
+    },
+    "check_level": {
+      "positive_observations": 8,
+      "negative_observations": 15
+    },
+    "off_target_false_positives": []
+  },
+  "per_dimension": {
+    "missing_python_seed": {
+      "n": 3,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "tn": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "correct": 3
+    },
+    "missing_numpy_seed": {
+      "n": 4,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "tn": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "correct": 4
+    },
+    "missing_pytorch_seed": {
+      "n": 3,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "tn": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "correct": 3
+    },
+    "missing_random_state": {
+      "n": 11,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "correct": 11
+    },
+    "unpinned_dependencies": {
+      "n": 2,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "correct": 2
+    }
+  },
+  "overall": {
+    "n": 23,
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "tn": 15,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "correct": 23
+  },
+  "project_detector_only": {
+    "per_dimension": {
+      "missing_python_seed": {
+        "n": 3,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "correct": 3
+      },
+      "missing_numpy_seed": {
+        "n": 4,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "correct": 4
+      },
+      "missing_pytorch_seed": {
+        "n": 3,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "correct": 3
+      },
+      "missing_random_state": {
+        "n": 11,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 7,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "correct": 11
+      },
+      "unpinned_dependencies": {
+        "n": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "correct": 1
+      }
+    },
+    "overall": {
+      "n": 23,
+      "tp": 7,
+      "fp": 0,
+      "fn": 1,
+      "tn": 15,
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.9333,
+      "correct": 22
+    }
+  },
+  "rubric_detector_consistency": [
+    {
+      "dimension": "missing_python_seed",
+      "rubric_rule": "random imported/used without random.seed(...) prior to execution",
+      "detector_check": "missing_seed_python_random",
+      "consistent_on_benchmark": true,
+      "edge_case_notes": "Detector checks `'import random' in source and 'random.' in source` and `random.seed(...)` anywhere in AST; `from random import shuffle` or `random.seed()` placed after `random.shuffle()` is not modeled."
+    },
+    {
+      "dimension": "missing_numpy_seed",
+      "rubric_rule": "np.random.* used without np.random.seed(seed) or default_rng(seed)",
+      "detector_check": "missing_seed_numpy",
+      "consistent_on_benchmark": true,
+      "edge_case_notes": "Consistent on rep_03..rep_05 and rep_20 (supports both legacy np.random.seed and seeded np.random.default_rng(seed)); does not match `from numpy import random` or verify call ordering."
+    },
+    {
+      "dimension": "missing_pytorch_seed",
+      "rubric_rule": "torch imported/used without torch.manual_seed(...) or CUDA seed",
+      "detector_check": "missing_seed_torch",
+      "consistent_on_benchmark": true,
+      "edge_case_notes": "Detector triggers on `'import torch' in source` when no `.manual_seed(...)` call exists in AST; matches rep_06, rep_07, rep_20."
+    },
+    {
+      "dimension": "missing_random_state",
+      "rubric_rule": "Stochastic sklearn/xgb/lgbm estimator or splitter missing random_state",
+      "detector_check": "missing_random_state",
+      "consistent_on_benchmark": true,
+      "edge_case_notes": "Matches rep_08..rep_15, rep_18, rep_19, rep_20 (including KFold shuffle=False negative control and LinearRegression/StandardScaler deterministic controls). Note: rubric mentions ShuffleSplit, ExtraTreesClassifier, MLPClassifier, MiniBatchKMeans, and LightGBM, which are not yet in NEEDS_RANDOM_STATE; also `random_state=None` satisfies `kw.arg == 'random_state'`."
+    },
+    {
+      "dimension": "unpinned_dependencies",
+      "rubric_rule": "Inline pip install without version pins OR unpinned requirements file",
+      "detector_check": "missing_requirements_file / unpinned_requirements (project_dir only)",
+      "consistent_on_benchmark": false,
+      "edge_case_notes": "GAP: rep_16/rep_17 test inline `# !pip install ...` commands per rubric, but reproducibility_checker.py only checks `requirements.txt` on disk when `project_dir` is supplied. Benchmark requires custom inline pip check; without it, rep_16 is a false negative (Recall 0.0000 on this dimension)."
+    }
+  ],
+  "cases": [
+    {
+      "id": "rep_01_py_seed_missing",
+      "dimension": "missing_python_seed",
+      "expected": true,
+      "predicted": true,
+      "detector_only_predicted": true,
+      "correct": true,
+      "detector_only_correct": true,
+      "prediction_source": "project_detector"
+    },
+    {
+      "id": "rep_02_py_seed_present",
+      "dimension": "missing_python_seed",
+      "expected": false,
+      "predicted": false,
+      "detector_only_predicted": false,
+      "correct": true,
+      "detector_only_correct": true,
+      "prediction_source": "project_detector"
+    },
+    {
+      "id": "rep_03_np_seed_missing",
+      "dimension": "missing_numpy_seed",
+      "expected": true,
+      "predicted": true,
+      "detector_only_predicted": true,
+      "correct": true,
+      "detector_only_correct": true,
+      "prediction_source": "project_detector"
+    },
+    {
+      "id": "rep_04_np_seed_present",
+      "dimension": "missing_numpy_seed",
+      "expected": false,
+      "predicted": false,
+      "detector_only_predicted": false,
+      "correct": true,
+      "detector_only_correct": true,
+      "prediction_source": "project_detector"
+    },
+    {
+      "id": "rep_05_np_generator_seeded",
+      "dimension": "missing_numpy_seed",
+      "expected": false,
+      "predicted": false,
+      "detector_only_predicted": false,
+      "correct": true,
+      "detector_only_correct": true,
+      "prediction_source": "project_detector"
+    },
+    {
+      "id": "rep_06_torch_seed_missing",
+      "dimension": "missing_pytorch_seed",
+      "expected": true,
+      "predicted": true,
+      "detector_only_predicted": true,
+      "correct": true,
+      "detector_only_correct": true,
+      "prediction_source": "project_detector"
+    },
+    {
+      "id": "rep_07_torch_seed_present",
+      "dimension": "missing_pytorch_seed",
+      "expected": false,
+      "predicted": false,
+      "detector_only_predicted": false,
+      "correct": true,
+      "detector_only_correct": true,
+      "prediction_source": "project_detector"
+    },
+    {
+      "id": "rep_08_split_random_state_missing",
+      "dimension": "missing_random_state",
+      "expected": true,
+      "predicted": true,
+      "detector_only_predicted": true,
+      "correct": true,
+      "detector_only_correct": true,
+      "prediction_source": "project_detector"
+    },
+    {
+      "id": "rep_09_split_random_state_present",
+      "dimension": "missing_random_state",
+      "expected": false,
+      "predicted": false,
+      "detector_only_predicted": false,
+      "correct": true,
+      "detector_only_correct": true,
+      "prediction_source": "project_detector"
+    },
+    {
+      "id": "rep_10_rf_random_state_missing",
+      "dimension": "missing_random_state",
+      "expected": true,
+      "predicted": true,
+      "detector_only_predicted": true,
+      "correct": true,
+      "detector_only_correct": true,
+      "prediction_source": "project_detector"
+    },
+    {
+      "id": "rep_11_rf_random_state_present",
+      "dimension": "missing_random_state",
+      "expected": false,
+      "predicted": false,
+      "detector_only_predicted": false,
+      "correct": true,
+      "detector_only_correct": true,
+      "prediction_source": "project_detector"
+    },
+    {
+      "id": "rep_12_kmeans_random_state_missing",
+      "dimension": "missing_random_state",
+      "expected": true,
+      "predicted": true,
+      "detector_only_predicted": true,
+      "correct": true,
+      "detector_only_correct": true,
+      "prediction_source": "project_detector"
+    },
+    {
+      "id": "rep_13_kmeans_random_state_present",
+      "dimension": "missing_random_state",
+      "expected": false,
+      "predicted": false,
+      "detector_only_predicted": false,
+      "correct": true,
+      "detector_only_correct": true,
+      "prediction_source": "project_detector"
+    },
+    {
+      "id": "rep_14_kfold_shuffle_missing_seed",
+      "dimension": "missing_random_state",
+      "expected": true,
+      "predicted": true,
+      "detector_only_predicted": true,
+      "correct": true,
+      "detector_only_correct": true,
+      "prediction_source": "project_detector"
+    },
+    {
+      "id": "rep_15_kfold_no_shuffle",
+      "dimension": "missing_random_state",
+      "expected": false,
+      "predicted": false,
+      "detector_only_predicted": false,
+      "correct": true,
+      "detector_only_correct": true,
+      "prediction_source": "project_detector"
+    },
+    {
+      "id": "rep_16_pip_install_unpinned",
+      "dimension": "unpinned_dependencies",
+      "expected": true,
+      "predicted": true,
+      "detector_only_predicted": false,
+      "correct": true,
+      "detector_only_correct": false,
+      "prediction_source": "custom_inline_pip_check"
+    },
+    {
+      "id": "rep_17_pip_install_pinned",
+      "dimension": "unpinned_dependencies",
+      "expected": false,
+      "predicted": false,
+      "detector_only_predicted": false,
+      "correct": true,
+      "detector_only_correct": true,
+      "prediction_source": "custom_inline_pip_check"
+    },
+    {
+      "id": "rep_18_linear_regression_no_seed",
+      "dimension": "missing_random_state",
+      "expected": false,
+      "predicted": false,
+      "detector_only_predicted": false,
+      "correct": true,
+      "detector_only_correct": true,
+      "prediction_source": "project_detector"
+    },
+    {
+      "id": "rep_19_scaler_no_seed",
+      "dimension": "missing_random_state",
+      "expected": false,
+      "predicted": false,
+      "detector_only_predicted": false,
+      "correct": true,
+      "detector_only_correct": true,
+      "prediction_source": "project_detector"
+    },
+    {
+      "id": "rep_20_fully_seeded_pipeline",
+      "dimension": "missing_python_seed",
+      "expected": false,
+      "predicted": false,
+      "detector_only_predicted": false,
+      "correct": true,
+      "detector_only_correct": true,
+      "prediction_source": "project_detector"
+    },
+    {
+      "id": "rep_20_fully_seeded_pipeline",
+      "dimension": "missing_numpy_seed",
+      "expected": false,
+      "predicted": false,
+      "detector_only_predicted": false,
+      "correct": true,
+      "detector_only_correct": true,
+      "prediction_source": "project_detector"
+    },
+    {
+      "id": "rep_20_fully_seeded_pipeline",
+      "dimension": "missing_pytorch_seed",
+      "expected": false,
+      "predicted": false,
+      "detector_only_predicted": false,
+      "correct": true,
+      "detector_only_correct": true,
+      "prediction_source": "project_detector"
+    },
+    {
+      "id": "rep_20_fully_seeded_pipeline",
+      "dimension": "missing_random_state",
+      "expected": false,
+      "predicted": false,
+      "detector_only_predicted": false,
+      "correct": true,
+      "detector_only_correct": true,
+      "prediction_source": "project_detector"
+    }
+  ],
+  "limitations": [
+    "The fully seeded control (rep_20) is expanded into four check-level observations.",
+    "Dependency pinning uses a custom inline pip check, not the project detector (which only checks requirements.txt when project_dir is provided).",
+    "These are small synthetic benchmark results (N=20) and do not establish real-world performance.",
+    "A passing benchmark does not prove detector correctness for code patterns absent from these cases."
+  ]
+}
