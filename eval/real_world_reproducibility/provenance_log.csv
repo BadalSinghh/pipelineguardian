@@ -1,0 +1,24 @@
+filename,source_url,repo_id,commit_ref,license,collected_at,notes
+# -------------------------------------------------------------------------
+# Real-World Reproducibility Corpus — Provenance Log
+# -------------------------------------------------------------------------
+# Instructions:
+#   - One row per notebook file (basename only, no directory prefix).
+#   - source_url : stable URL to the notebook file (Kaggle kernel or GitHub raw URL).
+#   - repo_id    : "owner/repo" for GitHub, or "owner/kernel-slug" for Kaggle.
+#   - commit_ref : git commit SHA (GitHub) or kernel version number (Kaggle).
+#                  Leave blank only if the source has no version identifier.
+#   - license    : SPDX identifier — e.g. MIT, Apache-2.0, CC-BY-SA-4.0, CC0-1.0.
+#                  All Kaggle public kernels are CC BY-SA 4.0.
+#   - collected_at: ISO-8601 UTC timestamp when the file was downloaded.
+#   - notes      : Any caveats (e.g. "file size 490KB", "parser warning on cell 3").
+#
+# After filling this file, run:
+#   python -m eval.ingest_real_world \
+#       --input_dir raw_notebooks/ \
+#       --provenance_csv eval/real_world_reproducibility/provenance_log.csv
+#
+# Lines beginning with # are comment lines — they will be ignored by Python's
+# csv.DictReader if you strip them before passing the file, or you can use the
+# provided helper which skips rows where 'filename' is empty or starts with '#'.
+# -------------------------------------------------------------------------

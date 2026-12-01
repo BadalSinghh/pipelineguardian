@@ -1,0 +1,32 @@
+{
+  "status": "NOT RUN — REQUIRED SECOND-ANNOTATOR LABELS UNAVAILABLE",
+  "computed_at": null,
+  "ann1_path": "eval/real_world_reproducibility/ground_truth.json",
+  "ann2_path": "eval/real_world_reproducibility/annotator2_labels.json",
+  "ann1_description": "Real-world reproducibility benchmark ground truth (Annotator 1)",
+  "ann2_description": "MISSING — this file does not exist in the repository",
+  "ann1_notebook_count": 0,
+  "ann2_notebook_count": "N/A — file absent",
+  "matched_ids": 0,
+  "total_label_pairs": 0,
+  "percent_agreement": null,
+  "cohens_kappa": null,
+  "kappa_note": null,
+  "interpretation": "Cannot be computed. See 'blocking_reasons' for details.",
+  "blocking_reasons": [
+    "eval/real_world_reproducibility/annotator2_labels.json does not exist — no second annotator has provided labels.",
+    "eval/real_world_reproducibility/ground_truth.json exists but contains zero notebooks (notebooks: {}) — the real-world corpus has not been collected.",
+    "Agreement requires at minimum: (a) 40–60 public notebooks ingested via eval/ingest_real_world.py, (b) Annotator 1 labels assigned for all notebooks, (c) Annotator 2 independently labels a random 20% subset, (d) annotator2_labels.json created with the same schema as ground_truth.json."
+  ],
+  "what_is_needed": {
+    "step_1": "Collect 40–60 public ML notebooks following eval/real_world_reproducibility/COLLECTION_AND_LABELING_PROTOCOL.md §3.",
+    "step_2": "Run: python -m eval.ingest_real_world --input_dir raw_notebooks/ --provenance_csv eval/real_world_reproducibility/provenance_log.csv",
+    "step_3": "Annotator 1: label all notebooks against eval/rubrics/reproducibility_rubric.md and set labeled=true in ground_truth.json.",
+    "step_4": "Select a random 20% subset of labeled notebook IDs.",
+    "step_5": "Annotator 2: independently label the same 20% subset without seeing Annotator 1's labels. Save as eval/real_world_reproducibility/annotator2_labels.json using the schema documented in eval/rubrics/agreement_protocol.md §4.",
+    "step_6": "Run: python -m eval.compute_agreement --ann1 eval/real_world_reproducibility/ground_truth.json --ann2 eval/real_world_reproducibility/annotator2_labels.json --output eval/real_world_reproducibility/agreement_results.json --summary eval/real_world_reproducibility/agreement_summary.txt",
+    "step_7": "Replace this status file with the real output from compute_agreement.py."
+  },
+  "protocol_reference": "eval/rubrics/agreement_protocol.md",
+  "collection_protocol_reference": "eval/real_world_reproducibility/COLLECTION_AND_LABELING_PROTOCOL.md"
+}

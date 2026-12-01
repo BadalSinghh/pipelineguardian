@@ -1,0 +1,134 @@
+{
+  "run_timestamp": "2026-10-18T11:00:09.670966+00:00",
+  "llm_model": "qwen/qwen3.8-27b",
+  "llm_provider": "groq",
+  "llm_temperature": 0,
+  "prompt_version": "v1",
+  "prompt_hash": "unknown — prompt template not hashed at run time",
+  "benchmark_version": "1.0",
+  "benchmark_description": "Small handcrafted 11-case benchmark covering timestamp, group, imbalance, and no-signal scenarios. Score is NOT evidence of real-world generalization.",
+  "n_cases": 11,
+  "accuracy": 0.9091,
+  "tp": 3,
+  "fp": 1,
+  "fn": 0,
+  "tn": 7,
+  "confusion_matrix_note": "Target class = strategy mismatch (inappropriate split). TP: correctly flagged mismatch. FP: falsely flagged appropriate split. FN: missed mismatch. TN: correctly recognized appropriate split.",
+  "false_positive_analysis": {
+    "case_id": "val_04_timestamp_irrelevant_metadata",
+    "expected_label": true,
+    "predicted_label": false,
+    "classification": "FP — model flagged an appropriate split as inappropriate",
+    "expected_label_rationale": "The column 'created_at' is explicitly dropped before constructing the feature matrix (X = df.drop(columns=['created_at', 'target'])). Because 'created_at' is absent from X, a random split cannot introduce temporal lookahead leakage. Under rubric §1 Scenario C, this is ACCEPTABLE. The expected label (appropriate=true) is correct and preserved unchanged.",
+    "model_error_reason": "The LLM applied a blanket 'timestamp column present → require temporal split' heuristic and ignored the explicit drop(columns=['created_at', ...]) in the code. This is a known model limitation: it does not reliably detect whether a timestamp column is dropped before feature construction.",
+    "label_unchanged": true
+  },
+  "cases": [
+    {
+      "id": "val_01_time_series_random_split",
+      "signal_type": "timestamp",
+      "expected_appropriate": false,
+      "predicted_appropriate": false,
+      "correct": true,
+      "abstained_gate": false,
+      "reasoning": "The dataset has a timestamp column ('date'), but the code uses a random train_test_split, which shuffles rows and allows future-dated test points to leak into training. A time-based split (e.g., TimeSeriesSplit or a chronological slice) is needed to respect temporal ordering."
+    },
+    {
+      "id": "val_02_time_series_temporal_split",
+      "signal_type": "timestamp",
+      "expected_appropriate": true,
+      "predicted_appropriate": true,
+      "correct": true,
+      "abstained_gate": false,
+      "reasoning": "LLM judged strategy appropriate."
+    },
+    {
+      "id": "val_03_time_series_split_class",
+      "signal_type": "timestamp",
+      "expected_appropriate": true,
+      "predicted_appropriate": true,
+      "correct": true,
+      "abstained_gate": false,
+      "reasoning": "LLM judged strategy appropriate."
+    },
+    {
+      "id": "val_04_timestamp_irrelevant_metadata",
+      "signal_type": "timestamp",
+      "expected_appropriate": true,
+      "predicted_appropriate": false,
+      "correct": false,
+      "abstained_gate": false,
+      "reasoning": "The dataset has a timestamp column 'created_at', and the code uses a random train_test_split rather than a time-based split. Even though the comment claims it's just account creation metadata, a random split can leak future information into training (e.g., users created after the test period appearing in train), which is exactly what a time-based split prevents."
+    },
+    {
+      "id": "val_05_grouped_random_split",
+      "signal_type": "group",
+      "expected_appropriate": false,
+      "predicted_appropriate": false,
+      "correct": true,
+      "abstained_gate": false,
+      "reasoning": "The dataset has a patient_id column with repeated rows per patient, but the code uses a plain random train_test_split with no group= parameter, so the same patient's rows can appear in both train and test sets, causing data leakage."
+    },
+    {
+      "id": "val_06_grouped_groupkfold_split",
+      "signal_type": "group",
+      "expected_appropriate": true,
+      "predicted_appropriate": true,
+      "correct": true,
+      "abstained_gate": false,
+      "reasoning": "LLM judged strategy appropriate."
+    },
+    {
+      "id": "val_07_grouped_groupshufflesplit",
+      "signal_type": "group",
+      "expected_appropriate": true,
+      "predicted_appropriate": true,
+      "correct": true,
+      "abstained_gate": false,
+      "reasoning": "LLM judged strategy appropriate."
+    },
+    {
+      "id": "val_08_imbalanced_unstratified_split",
+      "signal_type": "imbalance",
+      "expected_appropriate": false,
+      "predicted_appropriate": false,
+      "correct": true,
+      "abstained_gate": false,
+      "reasoning": "The target 'is_fraud' is heavily imbalanced (1% minority), but the code calls train_test_split without stratify=y, so the random split can produce test/train sets whose fraud rates deviate substantially from the true 1% rate, undermining evaluation reliability."
+    },
+    {
+      "id": "val_09_imbalanced_stratified_split",
+      "signal_type": "imbalance",
+      "expected_appropriate": true,
+      "predicted_appropriate": true,
+      "correct": true,
+      "abstained_gate": false,
+      "reasoning": "LLM judged strategy appropriate."
+    },
+    {
+      "id": "val_10_imbalanced_stratifiedkfold",
+      "signal_type": "imbalance",
+      "expected_appropriate": true,
+      "predicted_appropriate": true,
+      "correct": true,
+      "abstained_gate": false,
+      "reasoning": "LLM judged strategy appropriate."
+    },
+    {
+      "id": "val_11_no_signals_standard_split",
+      "signal_type": "none",
+      "expected_appropriate": true,
+      "predicted_appropriate": true,
+      "correct": true,
+      "abstained_gate": true,
+      "reasoning": "Skipped by schema_inspector gate (no signals)"
+    }
+  ],
+  "metadata_notes": [
+    "run_timestamp is preserved from the original LLM API run (2026-10-18T11:00:09Z). Predictions and score are unchanged.",
+    "llm_temperature=0 was set; output can still vary across sessions due to model non-determinism.",
+    "prompt_hash: the prompt template text was not hashed at run time; marked unknown to avoid fabricating a value.",
+    "This is a small handcrafted 11-case benchmark. The 90.91% accuracy is not evidence of real-world generalization.",
+    "Metadata fields (llm_provider, llm_temperature, benchmark_description, false_positive_analysis, confusion_matrix_note, metadata_notes) were added on 2026-10-23 using the original saved configuration. No predictions or scores were altered."
+  ]
+}

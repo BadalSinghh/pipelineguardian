@@ -81,13 +81,12 @@ def build_default_llm() -> StructuredLLM:
     (and everything that depends on it, including the test suite) never
     requires GROQ_API_KEY to be set.
 
-    Uses Groq's free tier (llama-3.3-70b-versatile) by default — no billing
-    required, just an API key from console.groq.com set as GROQ_API_KEY.
-    This IS the "local/cheap-model swap as a cost tradeoff" decision from
-    the interview prep: Groq over OpenAI here because the free tier removes
-    a hard blocker during development, at the cost of using an open-weight
-    model instead of a frontier one. Swapping back to ChatOpenAI later is a
-    one-line change, since both expose the same LangChain chat-model interface.
+    The active model is controlled solely by pipelineguardian.llm_config.LLM_MODEL
+    (currently qwen/qwen3.8-27b via Groq). An API key from console.groq.com
+    must be set as GROQ_API_KEY in the environment or in a .env file at the
+    project root. Swapping to a different provider (e.g. ChatOpenAI) is a
+    one-line change because both expose the same LangChain chat-model interface.
+    See llm_config.MODEL_CHANGE_LOG for the full model-change history.
     """
     from dotenv import load_dotenv
     load_dotenv()  # reads GROQ_API_KEY from a .env file in the project root, if present

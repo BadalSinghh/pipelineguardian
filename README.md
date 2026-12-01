@@ -150,7 +150,7 @@ and more:
 
 > **"What does an LLM add beyond deterministic analysis, and does structured context make that reasoning better?"**
 
-The model currently used for the LLM conditions is `llama-3.3-70b-versatile` through Groq and LangChain.
+The model currently used for the LLM conditions is `qwen/qwen3.8-27b` through Groq and LangChain (see `pipelineguardian/llm_config.py` for the full model-change history).
 
 ## Output
 
@@ -272,7 +272,7 @@ pytest tests/ -v
 Current test suite:
 
 ```text
-112 passed
+237 passed
 ```
 
 ## Stack
