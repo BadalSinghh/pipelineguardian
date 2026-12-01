@@ -2,7 +2,7 @@
 
 PipelineGuardian is an automated engineering-correctness auditor for machine learning notebooks (`.ipynb`) and Python scripts (`.py`). It detects silent methodological bugs—such as fitting preprocessors before `train_test_split`, dataset-wide `fillna` statistics, missing random seeds, and validation-strategy mismatches—with typed, evidence-backed findings rather than opaque composite scores.
 
-For the full technical, architectural, and Phase 10 empirical review, see **[PROJECT_REVIEW.md](PROJECT_REVIEW.md)** and the reconciled audit archive in **[audit/](audit/DISCREPANCY_RESOLUTION_REPORT.md)**.
+For the full technical, architectural, and Phase 10 empirical review, see **[PROJECT_REVIEW.md](PROJECT_REVIEW.md)** and the consolidated audit archive in **[audit/ARCHIVE.md](audit/ARCHIVE.md)**.
 
 ---
 
@@ -48,7 +48,7 @@ Every finding is emitted as a typed `Issue` ([pipelineguardian/models.py](pipeli
 
 ## Evaluation Highlights
 
-Detailed source-verified figures and methodology are documented in [PROJECT_REVIEW.md](PROJECT_REVIEW.md) and [audit/PHASE10_SOURCE_OF_TRUTH.md](audit/PHASE10_SOURCE_OF_TRUTH.md).
+Detailed source-verified figures and methodology are documented in [PROJECT_REVIEW.md](PROJECT_REVIEW.md) and [audit/ARCHIVE.md](audit/ARCHIVE.md).
 
 ### 1. Synthetic Deterministic Fixtures (`eval/eval.py`)
 

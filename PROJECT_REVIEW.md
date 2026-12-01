@@ -1,7 +1,7 @@
 # PipelineGuardian — Consolidated Project Review
 
 **Baseline Audited:** `main` (`origin/main` at `d150607`, synced 2026-12-01)  
-**Detailed Audit Archive:** [audit/DISCREPANCY_RESOLUTION_REPORT.md](audit/DISCREPANCY_RESOLUTION_REPORT.md) | [audit/PHASE10_SOURCE_OF_TRUTH.md](audit/PHASE10_SOURCE_OF_TRUTH.md) | [audit/PAPER_CORRECTION_CHECKLIST.md](audit/PAPER_CORRECTION_CHECKLIST.md)
+**Consolidated Audit Archive:** [audit/ARCHIVE.md](audit/ARCHIVE.md)
 
 This document is the single authoritative technical and research review of **PipelineGuardian**. All architectural descriptions, metric tables, and status claims are reconciled directly against the source code and frozen evaluation JSON/CSV artifacts on `main`. Where an earlier report conflicted with the underlying data, the reconciled ground truth is used and the discrepancy is explicitly noted.
 
@@ -146,7 +146,7 @@ On $N = 62$, `hybrid` produced **32 `pre` FPs** (Precision `0.3333`) vs. **1** i
 5. **Pending Frontend & API QA (Teammate 4 Scope):**
    - [api.py](pipelineguardian/api.py) does not catch `NotJSONError`, `UnicodeDecodeError`, `SyntaxError`, missing `filename`, or Groq API runtime failures (returning HTTP 500 instead of 400/422/502).
    - [frontend/index.html](frontend/index.html) has a missing `.badge.confidence` style on its preview card, does not render `issue.category` or `issue.source`, does not HTML-escape `tools_run`/`tools_skipped`, and its `"Group split issue"` example button clears the CSV input (`12_group_leak_random_split.py` yields 0 issues without a CSV).
-6. **Historical Phase 10 Report Discrepancies:** Original `eval/phase10_*.md` files retain pre-audit discrepancies (e.g., 11 non-existent IDs in `phase10_common_evaluation_report.md` §5, swapped counts in `phase10_validation_report.md` §4.1, wrong model/ceiling/hybrid explanation in `phase10_paper_integration.md`, wrong Table 5 in `phase10_publication_tables.md`). Use the reconciled versions in [audit/corrected/](audit/corrected/) and [audit/PHASE10_SOURCE_OF_TRUTH.md](audit/PHASE10_SOURCE_OF_TRUTH.md) for IEEE paper drafting.
+6. **Historical Phase 10 Report Discrepancies:** Superseded Phase 10 narrative reports have been consolidated into this review and [audit/ARCHIVE.md](audit/ARCHIVE.md), while all raw evaluation JSONs, checkpoints, and ground-truth CSVs remain preserved in `eval/`.
 
 ---
 
