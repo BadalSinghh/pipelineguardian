@@ -1,393 +1,142 @@
 # PipelineGuardian
 
-Most ML bugs aren't syntax errors.
+PipelineGuardian is an automated engineering-correctness auditor for machine learning notebooks (`.ipynb`) and Python scripts (`.py`). It detects silent methodological bugs—such as fitting preprocessors before `train_test_split`, dataset-wide `fillna` statistics, missing random seeds, and validation-strategy mismatches—with typed, evidence-backed findings rather than opaque composite scores.
 
-They're things like fitting a scaler before a train-test split, leaking grouped entities across folds, repeatedly evaluating on the same test set, or running experiments without controlling randomness.
+For the full technical, architectural, and Phase 10 empirical review, see **[PROJECT_REVIEW.md](PROJECT_REVIEW.md)** and the reconciled audit archive in **[audit/](audit/DISCREPANCY_RESOLUTION_REPORT.md)**.
 
-Your code can run perfectly and still produce a completely unreliable experiment.
+---
 
-Traditional linters are good at finding code-level problems. They aren't built to understand whether an ML workflow itself makes sense.
+## Production Scope vs. Research Harness
 
-PipelineGuardian is an ML experimentation auditor for `.ipynb` notebooks and `.py` scripts. It combines deterministic static analysis with LLM-based reasoning to catch problems that can make ML experiments misleading, unreproducible, or invalid.
+PipelineGuardian shares core detectors across two entrypoints:
 
-The idea isn't to build another "AI code reviewer."
+1. **Production CLI / FastAPI / Web UI ([pipelineguardian/agent.py](pipelineguardian/agent.py)):**
+   - **Preprocessing leakage** ([leakage_detector.py](pipelineguardian/tools/leakage_detector.py)): AST detection of `StandardScaler`/encoder/imputer `.fit()` or `.fit_transform()` before `train_test_split`, full-dataset `fillna` statistics, and target columns inside explicit `X = df[[...]]` lists.
+   - **Reproducibility** ([reproducibility_checker.py](pipelineguardian/tools/reproducibility_checker.py)): missing `random_state` (including `KFold`/`StratifiedKFold` with `shuffle=True`), unseeded PyTorch, NumPy (`seed` / `default_rng`), and Python `random`, plus `requirements.txt` version-pin checks when `--project-dir` is supplied via CLI *(not invoked on API uploads where `project_dir=None`)*.
+   - **Schema inspection** ([schema_inspector.py](pipelineguardian/tools/schema_inspector.py)): optional pandas inspection of an uploaded CSV for timestamp columns, repeated group IDs, and target imbalance (`< 10%`).
+   - **Conditional validation-strategy review** ([validation_strategy_reviewer.py](pipelineguardian/tools/validation_strategy_reviewer.py)): invokes `qwen/qwen3.8-27b` (via Groq and LangChain) **only** when `schema_inspector` detects a timestamp, group, or imbalance signal.
 
-It's to figure out where rules are enough, where contextual reasoning actually helps, and whether combining both is better than either approach alone.
-
-## What it checks
-
-### Preprocessing Leakage
-
-Deterministic AST-based analysis detects patterns including:
-
-- `StandardScaler`, encoders, or transformers fitted before `train_test_split`
-- Dataset-wide statistics computed before splitting and reused later
-- Target columns accidentally included in explicit feature lists
-
-### Overlap Leakage
-
-Checks for evaluation setups where information from the same entity or observation can cross the intended train/test boundary.
-
-Examples include:
-
-- Splitting data without accounting for grouped entities
-- Evaluation setups where the split happens after information has already been fitted or established across the full dataset
-
-### Multi-Test Leakage
-
-Detects repeated use of the same held-out test set across multiple model candidates.
-
-For example:
-
-```python
-model_a.score(X_test, y_test)
-model_b.score(X_test, y_test)
-
-The problem isn't that both models were evaluated.
-
-The problem is using the same held-out test set to choose between them, which means it isn't really held out anymore.
-
-### Reproducibility
-
-Deterministic checks for common sources of non-reproducible experiments:
-
-- Missing `random_state`
-- Unseeded NumPy randomness
-- Unseeded PyTorch randomness
-- Unseeded Python `random`
-- Missing or unpinned dependencies
-
-### Schema Inspection
-
-The auditor can extract dataset-level signals that may matter when judging an ML workflow:
-
-- Timestamp columns
-- Group or entity identifiers
-- Target imbalance
-- Other structural properties of the dataset
-
-The schema inspector doesn't decide that something is wrong by itself.
-
-It provides context for the architectures that use it.
-
-### Validation Strategy
-
-Some ML workflow decisions can't be determined reliably from syntax alone.
-
-For example:
-
-```text
-Timestamp column + random split
-```
-
-could be a problem in a time-dependent prediction task.
-
-But a timestamp existing in the dataset doesn't automatically make a random split wrong. It depends on what the timestamp represents and how the experiment is supposed to work.
-
-That's where contextual reasoning becomes useful.
-
-## Four Architectures
-
-PipelineGuardian is also a research system for comparing four different auditing approaches:
+2. **Four-Architecture Research Harness ([pipelineguardian/conditions.py](pipelineguardian/conditions.py)):**
+   - Compares `rule_only`, `llm_only`, `llm_with_context` (fact-only AST + schema summary via [context_builder.py](pipelineguardian/tools/context_builder.py)), and `hybrid` ([hybrid_router.py](pipelineguardian/tools/hybrid_router.py)).
+   - Includes deterministic **data overlap** ([overlap_detector.py](pipelineguardian/tools/overlap_detector.py)) and **multi-test** ([multitest_detector.py](pipelineguardian/tools/multitest_detector.py)) checks, which are **not** active in the production CLI/API (`agent.py`).
+   - [eval/learned_detector/](eval/learned_detector/README.md) is an **isolated exploratory module** (RF, Logistic Regression, Plain-PyTorch GIN) and is **not** integrated into the production CLI, API, or four-architecture evaluation.
 
 ```text
                     Notebook / Script
                            │
-                      AST / Parser
+                    notebook_parser
                            │
-             ┌─────────────┴─────────────┐
-             │                           │
-      Deterministic Rules          Structured Context
-             │                           │
-             └─────────────┬─────────────┘
-                           │
-          ┌────────────────┼────────────────┐
-          │                │                │
-      rule_only        llm_only      llm_with_context
-          │                │                │
-          └────────────────┴────────────────┘
-                           │
-                         hybrid
+         ┌─────────────────┴─────────────────┐
+         │ Production (agent.py)             │ Research Harness (conditions.py)
+         ▼                                   ▼
+  leakage + reproducibility           rule_only | llm_only | llm_with_context | hybrid
+  + optional schema_inspector         (adds overlap_detector, multitest_detector,
+  + conditional validation LLM         and fact-only NotebookContext)
 ```
 
-### `rule_only`
+---
 
-Uses deterministic static analysis.
+## Output Format
 
-No LLM reasoning.
+Every finding is emitted as a typed `Issue` ([pipelineguardian/models.py](pipelineguardian/models.py)):
 
-### `llm_only`
+- `check_name`, `category`, `source`, `severity` (`high` | `medium` | `low`)
+- `confidence`: `deterministic` (AST/regex rule) or `inferred` (LLM reasoning)
+- `message`, `evidence`, `line`, `cell`, `suggested_fix`
 
-Gives the LLM the source code and available dataset schema and asks it to identify relevant issues.
+---
 
-### `llm_with_context`
+## Evaluation Highlights
 
-Adds a structured `NotebookContext` containing signals extracted from the notebook.
+Detailed source-verified figures and methodology are documented in [PROJECT_REVIEW.md](PROJECT_REVIEW.md) and [audit/PHASE10_SOURCE_OF_TRUTH.md](audit/PHASE10_SOURCE_OF_TRUTH.md).
 
-The purpose is to test whether giving the model explicit, structured context improves its ability to reason about the workflow.
+### 1. Synthetic Deterministic Fixtures (`eval/eval.py`)
 
-### `hybrid`
-
-Combines deterministic rules with selective LLM escalation.
-
-The routing itself is deterministic rather than letting the LLM decide when to call another LLM.
-
-The four architectures are kept separate so their behavior can actually be compared rather than hiding everything behind one pipeline.
-
-## Why use an LLM?
-
-Most of PipelineGuardian deliberately doesn't.
-
-If a problem has a clear syntactic signature, a deterministic rule is easier to test, reproduce, and explain.
-
-The LLM is useful for cases where the same code pattern can be valid or invalid depending on the surrounding context.
-
-The research question is therefore less:
-
-> "Can an LLM find ML bugs?"
-
-and more:
-
-> **"What does an LLM add beyond deterministic analysis, and does structured context make that reasoning better?"**
-
-The model currently used for the LLM conditions is `qwen/qwen3.8-27b` through Groq and LangChain (see `pipelineguardian/llm_config.py` for the full model-change history).
-
-## Output
-
-Every finding is returned as a typed `Issue` containing:
-
-```text
-check_name
-category
-source
-severity
-confidence
-message
-evidence
-line / cell
-suggested_fix
-```
-
-This makes findings traceable to both the type of problem and the architecture that produced it.
-
-Confidence is intentionally simple:
-
-```text
-deterministic → produced by a deterministic rule
-inferred     → produced through contextual reasoning
-```
-
-There is no attempt to manufacture a single "ML quality score" from unrelated findings.
-
-## Evaluation
-
-PipelineGuardian uses two complementary evaluation setups.
-
-### Synthetic Corpus
-
-Synthetic notebooks provide controlled positive and negative examples for the supported failure modes.
-
-The current corpus contains **20 fixtures** covering:
-
-- preprocessing leakage
-- clean preprocessing
-- reproducibility failures
-- correctly seeded workflows
-- overlap scenarios
-- group-aware and group-unaware splitting
-- repeated test evaluation
-- legitimate CV followed by a single final test evaluation
-
-These fixtures are primarily used to verify that the implemented detectors behave as intended.
-
-Run the deterministic evaluation with:
+40 controlled `.py` fixtures ([eval/synthetic_notebooks/](eval/synthetic_notebooks/), [eval/expected.json](eval/expected.json)) testing deterministic rule behavior:
 
 ```bash
 python -m eval.eval
+# Precision: 1.0  Recall: 1.0  F1: 1.0  (TP=21 FP=0 FN=0)
 ```
 
-Current result:
+*(Controlled fixtures only—not evidence of real-world generalization; see [PROJECT_REVIEW.md](PROJECT_REVIEW.md#43-dedicated-sub-benchmarks--exploratory-learned-detector) for the fixture `39_multitest_clean_validation_test.py` caveat.)*
 
-```text
-Precision: 1.0
-Recall:    1.0
-F1:        1.0
-TP=9 FP=0 FN=0
+### 2. Yang et al. (2022) Corpus — Phase 10 Common-Population Comparison ($N = 62$)
+
+From 100 Yang ground-truth notebooks (`eval/yang_corpus/notebooks/` is gitignored externally), 14 were excluded at curation (13 AST syntax errors + 1 >28,000-char file), leaving an 86-notebook manifest ([eval/phase9_manifest.json](eval/phase9_manifest.json)). Under Groq `qwen/qwen3.8-27b` (`temperature=0`, `max_tokens=1500`, `K=3` runs, `7,000` ITPM preflight cap / `1,000` OTPM rate limit), 24 notebooks had $\ge 1$ deferred run, yielding **$N = 62$ common scored notebooks** ([eval/phase10_common_evaluation.json](eval/phase10_common_evaluation.json)):
+
+| Architecture | Macro-$F_1$ | Preprocessing $F_1$ (P / R) | Overlap $F_1$ (P / R) | Multi-Test $F_1$ (P / R) |
+|---|---:|---|---|---|
+| **`llm_with_context`** | **0.4944** | **0.7442** (0.5926 / 1.0000) | 0.0000 (0.0000 / 0.0000) | **0.7391** (0.5862 / 1.0000) |
+| **`llm_only`** | **0.4411** | 0.7111 (0.5517 / 1.0000) | 0.0000 (0.0000 / 0.0000) | 0.6122 (0.4688 / 0.8824) |
+| **`hybrid`** | **0.4174** | 0.5000 (0.3333 / 1.0000) | **0.1000** (0.0625 / 0.2500) | 0.6522 (0.5172 / 0.8824) |
+| **`rule_only`** | **0.3757** | 0.6923 (**0.9000** / 0.5625) | 0.0000 (0.0000 / 0.0000) | 0.4348 (**0.8333** / 0.2941) |
+
+- **Key Statistical Finding ([eval/statistical_results.json](eval/statistical_results.json)):** `llm_with_context` improves Macro-$F_1$ over `llm_only` by $+0.0533$ (95% bootstrap CI $[+0.0125, +0.1027]$, $p = 0.0218$). Raw McNemar $p = 0.0391$ on `multi` does not survive Holm ($0.4297$) or BH-FDR ($0.1172$) correction.
+- **Known Limitations:** `hybrid` suffered 32 `pre` FPs due to missing `categories_only` output filtering in `llm_context_auditor.py` / `hybrid_router.py` (with unlogged API token counts); [eval/experiment_config.yaml](eval/experiment_config.yaml) remains `UNFROZEN` because [eval/real_world_reproducibility/](eval/real_world_reproducibility/agreement_results.json) has 0 notebooks collected and Cohen's kappa is `NOT RUN`.
+
+### 3. Curated Sub-Benchmarks
+
+- **Reproducibility (`N = 20`, [eval/reproducibility_benchmark_results.json](eval/reproducibility_benchmark_results.json)):** `1.0000` F1 with benchmark inline-pip check; `0.9333` F1 with `reproducibility_checker.py` alone.
+- **Validation Strategy (`N = 11`, [eval/validation_benchmark/results_latest.json](eval/validation_benchmark/results_latest.json)):** `10/11` (`90.91%`, `qwen/qwen3.8-27b`).
+
+---
+
+## Setup & Usage
+
+### Installation
+
+```bash
+python -m venv venv
+# macOS/Linux: source venv/bin/activate
+# Windows:     venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+cp .env.example .env   # add GROQ_API_KEY
 ```
 
-These numbers are for the controlled synthetic fixtures. They are not being presented as evidence that PipelineGuardian generalizes perfectly to real-world notebooks.
-
-### Yang Corpus
-
-The research evaluation also includes the **100-notebook Yang corpus** and its available ground-truth labels.
-
-This provides an external benchmark for the categories covered by its annotations and allows the four architectures to be compared on the same underlying notebooks.
-
-The evaluation harness supports:
-
-- Per-category precision
-- Recall
-- F1
-- Majority voting across repeated LLM runs
-- Paired McNemar testing
-- Experiment manifests
-- Append-only LLM call logs
-
-Categories for which the Yang corpus does not provide ground truth are evaluated separately rather than pretending that the benchmark covers them.
-
-## Usage
+> **Dependency Note:** `eval/run_statistical_evaluation.py` (and `tests/test_statistics_reproducibility.py`) requires `scipy`, and FastAPI `TestClient` (`tests/test_api.py`) requires `httpx`, neither of which is currently pinned in [requirements.txt](requirements.txt).
 
 ### CLI
 
 ```bash
-python -m pipelineguardian.cli audit notebook.ipynb
-
-python -m pipelineguardian.cli audit script.py \
-    --data data.csv \
-    --target churn \
-    --json
+python -m pipelineguardian.cli audit path/to/notebook.ipynb
+python -m pipelineguardian.cli audit path/to/script.py --data data.csv --target churn --project-dir . --json
 ```
 
-The CLI exits with:
+Exit codes: `0` (no high-severity issues), `1` (one or more high-severity issues), `2` (audit execution error).
 
-```text
-0 → no high-severity findings
-1 → one or more high-severity findings
-```
-
-which makes it usable as a CI gate.
-
-### API
+### FastAPI Server
 
 ```bash
 uvicorn pipelineguardian.api:app --reload
 ```
 
+Endpoints: `GET /health` and `POST /audit` (`source_file`, optional `data_file`, optional `target_col`).
+
 ### Tests
 
 ```bash
 pytest tests/ -v
+# If scipy is not installed in your environment:
+pytest tests/ --ignore=tests/test_statistics_reproducibility.py -v
 ```
 
-Current test suite:
-
-```text
-237 passed
-```
-
-## Stack
-
-- Python
-- Python AST
-- FastAPI
-- Pydantic
-- Pandas
-- nbformat
-- Pytest
-- LangChain
-- Groq
-- Llama 3.3 70B
-
-## Limitations
-
-PipelineGuardian is intentionally scoped around a defined set of ML workflow problems.
-
-Current limitations include:
-
-- A finite set of supported leakage patterns
-- Primarily sklearn-style workflows
-- Static analysis rather than code execution
-- No analysis of imported helper functions outside the inspected file
-- No experiment-history tracking across notebooks
-- External benchmark coverage depends on available ground truth
-
-These aren't claims of comprehensive ML auditing.
-
-The goal is to make every supported finding explainable, evidence-backed, and testable.
-
-## Setup
-
-```bash
-python -m venv venv
-```
-
-Activate it:
-
-```bash
-# macOS / Linux
-source venv/bin/activate
-
-# Windows
-venv\Scripts\Activate.ps1
-```
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-Create `.env`:
-
-```bash
-cp .env.example .env
-```
-
-Add your:
-
-```text
-GROQ_API_KEY
-```
-
-Then run:
-
-```bash
-pytest tests/ -v
-```
+---
 
 ## Live Demo
 
-Frontend:
+- **Frontend:** https://pipelineguardian-eight.vercel.app/
+- **Backend:** https://pipelineguardian-api.onrender.com/ *(Render free tier; cold start ~30–50s)*
 
-[https://pipelineguardian-eight.vercel.app/](https://pipelineguardian-eight.vercel.app/)
+Suggested synthetic fixtures in [eval/synthetic_notebooks/](eval/synthetic_notebooks/) for production CLI/API testing:
+- `01_scaler_leak.py` (preprocessing leakage)
+- `07_missing_random_state.py` (reproducibility)
+- `12_group_leak_random_split.py` *(requires supplying `--data` / CSV upload with a group column to trigger `schema_inspector` + `validation_strategy_reviewer`)*
 
-Backend:
+*(Research-only examples such as `19_multitest_repeated_peek.py` require `pipelineguardian.conditions.run_audit`.)*
 
-[https://pipelineguardian-api.onrender.com/](https://pipelineguardian-api.onrender.com/)
+---
 
-The backend runs on Render's free tier and may take 30–50 seconds to wake up after inactivity.
+## Stack
 
-Try the examples inside:
-
-```text
-eval/synthetic_notebooks/
-```
-
-including:
-
-```text
-01_scaler_leak.py
-07_missing_random_state.py
-12_group_leak_random_split.py
-19_multitest_repeated_peek.py
-20_multitest_cv_then_final_eval.py
-```
-
-## Future Work
-
-- Larger and more diverse evaluation corpora
-- Additional leakage patterns
-- Expanded reproducibility checks
-- Richer validation-strategy reasoning
-- CI/CD integration
-- Repository-wide auditing
-- Experiment tracking integration
-
-PipelineGuardian started as a static ML workflow auditor.
-
-The research implementation is about taking that one step further:
-
-**understanding where deterministic analysis is enough, where contextual reasoning is actually useful, and what happens when the two are combined.**
-
-```
-```
+Python · Python AST · FastAPI · Uvicorn · Pydantic · Pandas · `nbformat` · Pytest · LangChain · Groq (`qwen/qwen3.8-27b`)
