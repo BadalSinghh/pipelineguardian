@@ -9,3 +9,6 @@ eval/yang_corpus/notebooks/
 .venv/
 *.backup
 *.bak
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
