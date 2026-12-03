@@ -28,7 +28,7 @@ def _execution_order(nb) -> list:
     original notebook position, appended after the executed ones, since we
     can't know when they'd run.
     """
-    code_cells = [c for c in nb.cells if c.cell_type == "code"]
+    code_cells = [c for c in nb.cells if c.get("cell_type") == "code"]
     executed = [c for c in code_cells if c.get("execution_count") is not None]
     unexecuted = [c for c in code_cells if c.get("execution_count") is None]
     executed.sort(key=lambda c: c["execution_count"])
@@ -42,7 +42,13 @@ def parse_notebook(path: str) -> ParsedSource:
     lines: list[str] = []
     line_to_cell: dict[int, int] = {}
     for cell_idx, cell in enumerate(cells):
-        cell_source = cell.source
+        raw_source = cell.get("source")
+        if raw_source is None:
+            cell_source = ""
+        elif isinstance(raw_source, list):
+            cell_source = "".join(str(part) for part in raw_source)
+        else:
+            cell_source = str(raw_source)
         cell_lines = cell_source.splitlines() or [""]
         for line in cell_lines:
             stripped_l = line.lstrip()
@@ -68,6 +74,6 @@ def parse_script(path: str) -> ParsedSource:
 
 
 def load_source(path: str) -> ParsedSource:
-    if path.endswith(".ipynb"):
+    if path.lower().endswith(".ipynb"):
         return parse_notebook(path)
     return parse_script(path)

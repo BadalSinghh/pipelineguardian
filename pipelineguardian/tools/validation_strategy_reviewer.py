@@ -103,6 +103,8 @@ def review(pset, signals: SchemaSignals, llm: Optional[StructuredLLM] = None) ->
 
     prompt = _build_prompt(pset, signals)
     judgment: ValidationJudgment = llm.invoke(prompt)
+    if judgment is None:
+        raise RuntimeError("LLM returned empty response (None) in validation_strategy_reviewer")
 
     if judgment.is_appropriate:
         return []

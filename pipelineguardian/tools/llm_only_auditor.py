@@ -126,6 +126,8 @@ def run(
 
     prompt = _build_prompt(pset, df)
     result: LLMAuditResult = llm.invoke(prompt)
+    if result is None:
+        raise RuntimeError("LLM returned empty response (None) in llm_only_auditor")
 
     issues = []
     for finding in result.findings:
