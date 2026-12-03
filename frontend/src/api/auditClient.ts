@@ -2,7 +2,7 @@ import type { ApiCapabilities, AuditReport, Issue } from "../types/audit";
 import { REPO_FIXTURES } from "../data/fixtures";
 
 export const DEFAULT_LOCAL_API_URL = "http://localhost:8000";
-export const DEFAULT_PROD_API_URL = "https://pipelineguardian-api.onrender.com";
+export const DEFAULT_PROD_API_URL = "https://pipelineguardian-api-sqs3.onrender.com";
 
 export class AuditRequestError extends Error {
   statusCode: number;
