@@ -30,10 +30,17 @@ def _line_to_cell(pset, line):
 
 
 def _find_split_line(tree):
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Call) and _call_name(node) == "train_test_split":
-            return node.lineno
-    return None
+    """Return the smallest source line number of any train_test_split() call, or None.
+
+    Note: Source line order is not execution order for function definitions
+    (e.g., a helper defined early and called later).
+    """
+    lines = [
+        node.lineno
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Call) and _call_name(node) == "train_test_split"
+    ]
+    return min(lines) if lines else None
 
 
 def _call_name(node: ast.Call) -> str | None:

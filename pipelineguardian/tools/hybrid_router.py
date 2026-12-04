@@ -83,6 +83,8 @@ def run_hybrid(
         pset, context, llm=llm,
         categories_only=[Category.OVERLAP, Category.MULTI_TEST],
     )
+    allowed_llm_categories = {Category.OVERLAP, Category.MULTI_TEST}
+    llm_findings = [f for f in llm_findings if f.category in allowed_llm_categories]
     for f in llm_findings:
         f.source = IssueSource.HYBRID
     issues += llm_findings
