@@ -4,6 +4,8 @@ PipelineGuardian is an automated engineering-correctness auditor for machine lea
 
 For the full technical, architectural, and Phase 10 empirical review, see **[PROJECT_REVIEW.md](PROJECT_REVIEW.md)** and the consolidated audit archive in **[audit/ARCHIVE.md](audit/ARCHIVE.md)**.
 
+> **Release Tag Note (`pre-ast-hybrid-fix`):** Git tag `pre-ast-hybrid-fix` preserves the `main` branch state immediately prior to the AST split-line ordering fix (`leakage_detector._find_split_line`) and `hybrid_router` LLM category-filter fix. Phase 10 was **not** re-run after these fixes.
+
 ---
 
 ## Production Scope vs. Research Harness
